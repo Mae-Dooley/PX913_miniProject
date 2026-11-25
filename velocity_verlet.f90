@@ -2,7 +2,7 @@
 !Author: Mae Dooley
 !Date Created: 25/11/26
 !Last Edited: 25/11/26
-!Descrition: Module to calculate the time evolution of a particle in an 
+!Description: Module to calculate the time evolution of a particle in an 
 !electric field
 !-------------------------------------------------------------------------------
 module velocity_verlet
@@ -13,7 +13,8 @@ module velocity_verlet
     private 
     public generate_electric_field, generate_particle_path
     
-    real(kind=REAL64), parameter :: q = -1
+    !The charge is specified to be -1
+    real(kind=REAL64), parameter :: q = -1.0_REAL64
 
     contains 
 
@@ -118,7 +119,7 @@ module velocity_verlet
             path_data(vy, i) = path_data(vy, i - 1) &
             + dt * (path_data(ay, i) + path_data(ay, i - 1)) / 2.0_REAL64
         end do
-        
+
     end function
 
 end module
