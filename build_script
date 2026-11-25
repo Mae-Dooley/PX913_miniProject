@@ -1,0 +1,38 @@
+#!/bin/bash
+# With set -e the bash script will stop at any error
+set -e
+#If the fortran fails due to bad input data then it will call an error which 
+#will stop the python from attempting to run
+
+#This is based off the build_ncdf script from Workshop 7
+
+#Files to compile in dependence order
+programfiles="command_line.f90 velocity_verlet.f90 main_program.f90"
+
+#Name of compiled file
+outfile="electric"
+
+#Name of compiler
+fc=gfortran
+#Use nf-config to grab the compile and link flags. Backticks run command and grab output
+fflags=`nf-config --fflags`
+#Potential fix to bad link line
+flibs=`nf-config --flibs | sed -E 's/-lnetcdf$//'`
+
+#Compilation line
+$fc -g $fflags $programfiles $flibs -o $outfile
+
+#Check that the compilation was a sucess by seeing if the life exe exists
+if ! test -f ./$outfile; then 
+    echo "Compilation error: no executable exists."
+    echo "Exiting build script."
+    exit 1 #If the file is not found then exit
+fi
+
+#Run the life code with arbitrary inputs
+./$outfile nx=100 ny=100 problem='single'
+
+#Run the python code to display the plots to the screen
+#I am running this with a virtual environment already setup with
+#netCDF4, numpy and matplotlib
+python3 script.py

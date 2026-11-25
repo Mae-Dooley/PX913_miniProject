@@ -118,16 +118,7 @@ module velocity_verlet
             path_data(vy, i) = path_data(vy, i - 1) &
             + dt * (path_data(ay, i) + path_data(ay, i - 1)) / 2.0_REAL64
         end do
-    end function
-
         
-
-
-
-
-
-
-
-
+    end function
 
 end module
