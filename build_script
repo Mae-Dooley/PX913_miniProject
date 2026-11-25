@@ -7,7 +7,7 @@ set -e
 #This is based off the build_ncdf script from Workshop 7
 
 #Files to compile in dependence order
-programfiles="command_line.f90 velocity_verlet.f90 main_program.f90"
+programfiles="command_line.f90 velocity_verlet.f90 gauss_seidel.f90 main_program.f90"
 
 #Name of compiled file
 outfile="electric"
