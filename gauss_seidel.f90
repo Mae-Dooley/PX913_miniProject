@@ -42,7 +42,13 @@ module gauss_seidel
         end do
         !sum over grids
         error = sum(error_grid)
-        drms = sqrt((1/((width-2)*(height-2))) * sum(fractions_grid))
+        drms = sqrt((1/((width-2)*(height-2))) * sum(fractions_grid**2))
+
+        !If drms is zero then set it to be very small to avoid zero division
+        if (drms == 0.0_REAL64) then 
+            drms = 1e-8_REAL64
+        end if
+
         ratio = error/drms
     end function
 
@@ -50,14 +56,21 @@ module gauss_seidel
     !Iterates through the grid to update according to gauss seidel until the ratio of error to
     !drms is below the tolerance
         real(kind=REAL64), dimension(:,:), intent(in) :: rho_grid
-        real(kind=REAL64), dimension(:,:), intent(inout) :: phi_grid
+        real(kind=REAL64), dimension(:,:) :: phi_grid
         real(kind=REAL64), intent(in) :: dx,dy
         !Once escape is true, exit all loops
         logical :: escape = .false.
         integer :: height, width, i, j
+        integer :: count
         width = size(rho_grid,1)
         height = size(rho_grid,2)
+
+        count = 0
         do while (.not. escape) 
+            count = count + 1
+            print *, count
+            print *, error_drms(rho_grid, phi_grid, dx,dy)
+
             do i = 2,width - 1
                 if (escape) then
                     exit

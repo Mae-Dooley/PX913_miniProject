@@ -31,6 +31,8 @@ ds.close()
 x = np.linspace(-1.0, 1.0, nx + 1)
 y = np.linspace(-1.0, 1.0, ny + 1)
 
+# print(pos_x, pos_y)
+
 plt.pcolormesh(x,y,Ex)
 plt.colorbar(label="Ex")
 plt.xlabel('x')

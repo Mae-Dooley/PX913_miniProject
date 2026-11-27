@@ -7,7 +7,7 @@ set -e
 #This is based off the build_ncdf script from Workshop 7
 
 #Files to compile in dependence order
-programfiles="command_line.f90 velocity_verlet.f90 gauss_seidel.f90 main_program.f90"
+programfiles="command_line.f90 initialiser.f90 write_net_cdf.f90 velocity_verlet.f90 gauss_seidel.f90 main_program.f90"
 
 #Name of compiled file
 outfile="electric"
@@ -30,9 +30,9 @@ if ! test -f ./$outfile; then
 fi
 
 #Run the life code with arbitrary inputs
-./$outfile nx=100 ny=100 problem='single'
+./$outfile nx=100 ny=100 problem='null'
 
 #Run the python code to display the plots to the screen
 #I am running this with a virtual environment already setup with
 #netCDF4, numpy and matplotlib
-python3 script.py
+python3 plot.py
