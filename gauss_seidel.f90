@@ -1,12 +1,14 @@
 !Author Quinn Thomazin
 
 module gauss_seidel
+!Functions required for the gauss seidel algorithm
     use iso_fortran_env
     implicit none
     private 
     public iterate_phi
     real(kind=REAL64), parameter :: tolerance = 1e-5_REAL64
     contains 
+    !Calculates the big fractions that can be used in both the error and drms at a given cell
     function big_fractions_calc(phi_subgrid, dx, dy) result(big_fractions)
         real(kind=REAL64), intent(in) :: dx,dy
         real(kind=REAL64), intent(in), dimension(3,3) :: phi_subgrid
@@ -18,6 +20,7 @@ module gauss_seidel
 
     
     function error_drms(rho_grid, phi_grid, dx, dy) result(ratio)
+    !Calculates error and drms for the whole grid and returns their ratio
         real(kind=REAL64), dimension(:,:), intent(in) :: rho_grid, phi_grid
         real(kind=REAL64), intent(in) :: dx,dy
         real(kind=REAL64) :: error, drms, ratio
@@ -32,7 +35,8 @@ module gauss_seidel
                 !Add the fractions values to the fractions grid
                 fractions_grid(iloop,jloop) = big_fractions_calc(&
                 phi_grid(iloop-1:iloop+1, jloop-1:jloop+1), dx, dy)
-                !Subtract the rho, which is needed in the error but not drms and take absolute value
+                !Subtract the charge density, which is needed in the error but not drms 
+                !and take absolute value
                 error_grid(iloop,jloop) = abs(fractions_grid(iloop,jloop) - rho_grid(iloop,jloop))
             end do
         end do
@@ -43,6 +47,8 @@ module gauss_seidel
     end function
 
     subroutine iterate_phi(rho_grid, phi_grid, dx, dy)
+    !Iterates through the grid to update according to gauss seidel until the ratio of error to
+    !drms is below the tolerance
         real(kind=REAL64), dimension(:,:), intent(in) :: rho_grid
         real(kind=REAL64), dimension(:,:), intent(inout) :: phi_grid
         real(kind=REAL64), intent(in) :: dx,dy
@@ -57,8 +63,10 @@ module gauss_seidel
                     exit
                 end if
                 do j = 2, height - 1
+                !Update calculation
                     phi_grid(i,j) = -((rho_grid(i,j) - ((phi_grid(i+1,j) + phi_grid(i-1,j))/(dx**2)) - &
                     ((phi_grid(i,j+1) + phi_grid(i,j-1))/(dy**2)))/((2/(dx**2))+(2/(dy**2))))
+                    !Recalculate ratio of error to drms after each update
                     if (error_drms(rho_grid, phi_grid, dx,dy) < tolerance) then
                         escape = .true.
                         exit
