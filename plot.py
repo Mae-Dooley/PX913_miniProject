@@ -2,7 +2,7 @@ import xarray as xr
 import numpy as np
 import matplotlib.pyplot as plt
 
-'very bare bones simple plot (probably doesnt work idk how to test it yet)'
+#very bare bones simple plot (probably doesnt work idk how to test it yet)
 
 ds = xr.open_dataset("run_data.nc")
 
