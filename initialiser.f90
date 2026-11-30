@@ -1,3 +1,4 @@
+!Author: Lily Lenton
 MODULE initialiser
     USE, intrinsic :: iso_fortran_env
     CONTAINS

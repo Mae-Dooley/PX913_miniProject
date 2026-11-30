@@ -1,4 +1,4 @@
-!Untested code to write the data to a .nc file
+!Author: Lily Lenton
 MODULE write_netcdf
     USE ISO_FORTRAN_ENV
     USE netcdf
