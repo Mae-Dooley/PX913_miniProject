@@ -43,7 +43,7 @@ module gauss_seidel
         end do
         !sum over grids
         error = sum(error_grid)
-        drms = sqrt((1.0_REAL64/N) * sum(fractions_grid))
+        drms = sqrt((1.0_REAL64/N) * sum(fractions_grid**2))
 
         !If drms is zero then set it to be very small to avoid zero division
         if (drms == 0.0_REAL64) then 
