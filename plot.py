@@ -1,8 +1,14 @@
+#Author Lily Lenton
 import xarray as xr
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams['text.usetex'] = True
 
-#very bare bones simple plot (probably doesnt work idk how to test it yet)
+'''
+This is a python script which extracts the data from the .nc file,
+and then produces a pseudocolour plot of Ex, and a scatter plot of the
+x and y positions.
+'''
 
 ds = xr.open_dataset("run_data.nc")
 
@@ -34,18 +40,18 @@ y = np.linspace(-1.0, 1.0, ny + 1)
 # print(pos_x, pos_y)
 
 plt.pcolormesh(x,y,Ex)
-plt.colorbar(label="Ex")
-plt.xlabel('x')
-plt.ylabel('y')
-plt.suptitle(f"Pseudocolour plot of Ex")
-plt.title(f"Initial parameters: (model: {model}, nx: {nx}, ny: {ny}, problem: {problem})")
+plt.colorbar(label=r'$E_x$')
+plt.xlabel(r'$x$')
+plt.ylabel(r'$y$')
+plt.suptitle(r"Pseudocolour plot of $E_x$")
+plt.title(r"Initial parameters: (model: {model}, nx: {nx}, ny: {ny}, problem: {problem})")
 plt.show()
 
-plt.scatter(pos_x, pos_y)
-plt.xlabel('x position')
-plt.ylabel('y position')
-plt.suptitle(f"Scatter plot of x and y positions")
-plt.title(f"Initial parameters: (model: {model}, nx: {nx}, ny: {ny}, problem: {problem})")
+plt.scatter(pos_x, pos_y, s=1.5, color = 'r')
+plt.xlabel(r'$x$ position')
+plt.ylabel(r'$y$ position')
+plt.suptitle(r"Scatter plot of $x$ and $y$ positions")
+plt.title(r"Initial parameters: (model: {model}, nx: {nx}, ny: {ny}, problem: {problem})")
 plt.xlim([-1, 1])
 plt.ylim([-1, 1])
 plt.show()

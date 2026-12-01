@@ -71,7 +71,6 @@ module gauss_seidel
         count = 0
         do while (.not. escape) 
             count = count + 1
-            print '(A, I5)', 'Guass Seidel iteration: ', count
             do i = 2,width - 1
                 do j = 2, height - 1
                     !Update calculation
@@ -81,13 +80,8 @@ module gauss_seidel
                 end do
             end do
             err = error_drms(rho_grid, phi_grid, dx,dy)
-            print '(A, F13.6)', 'Error calculated: ', err
             if (err < tolerance) then
                 escape = .true.
-                print *, ''
-                print '(A, I5, A)', "Method converged after: ", count, &
-                " iterations."
-                print *, ''
                 exit
             end if
         end do
