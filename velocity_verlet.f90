@@ -48,7 +48,7 @@ module velocity_verlet
         real(kind=REAL64), intent(in) :: pos, dx
         integer :: index
 
-        index = floor((pos - 1.0_REAL64) / dx) + 1
+        index = floor((pos + 1.0_REAL64) / dx) + 1
     end function
 
     !Given initial conditions, copute the path the particle takes over the time 
